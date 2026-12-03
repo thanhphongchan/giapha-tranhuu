@@ -5,14 +5,32 @@ import { notifyAdminIfPending } from '@/utils/approval-notification'
 import { safeNextPath } from '@/utils/safeNextPath'
 import { createClient } from '@/utils/supabase/server'
 
+const RAILWAY_APP_ORIGIN = 'https://gia-pha-web-production.up.railway.app'
+
+function getPublicOrigin() {
+  try {
+    const configuredUrl = new URL(process.env.APP_URL ?? RAILWAY_APP_ORIGIN)
+    const expectedHost = new URL(RAILWAY_APP_ORIGIN).hostname
+
+    if (configuredUrl.protocol === 'https:' && configuredUrl.hostname === expectedHost) {
+      return configuredUrl.origin
+    }
+  } catch {
+    // Fall back to the known public Railway origin if APP_URL is invalid.
+  }
+
+  return RAILWAY_APP_ORIGIN
+}
+
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url)
+  const publicOrigin = getPublicOrigin()
   const code = requestUrl.searchParams.get('code')
   const authError = requestUrl.searchParams.get('error')
 
   if (authError) {
     return NextResponse.redirect(
-      new URL('/login?error=auth_callback_failed', requestUrl.origin)
+      new URL('/login?error=auth_callback_failed', publicOrigin)
     )
   }
 
@@ -23,7 +41,7 @@ export async function GET(request: Request) {
 
     if (error) {
       return NextResponse.redirect(
-        new URL('/login?error=auth_callback_failed', requestUrl.origin)
+        new URL('/login?error=auth_callback_failed', publicOrigin)
       )
     }
 
@@ -45,5 +63,5 @@ export async function GET(request: Request) {
   // The page a shared link pointed to (?next= set by /login), same-site
   // dashboard pages only; otherwise /dashboard.
   const next = safeNextPath(requestUrl.searchParams.get('next'))
-  return NextResponse.redirect(new URL(next, requestUrl.origin))
+  return NextResponse.redirect(new URL(next, publicOrigin))
 }
