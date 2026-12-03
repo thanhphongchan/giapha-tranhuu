@@ -23,9 +23,14 @@ function render(locale: 'vi' | 'en') {
   )
 }
 
-describe('Footer credit', () => {
-  test('is translated between the two links', () => {
-    expect(render('vi')).toContain('</a>bởi<a')
-    expect(render('en')).toContain('</a>by<a')
+describe('Footer branding', () => {
+  test('shows the family name without upstream credits in both locales', () => {
+    for (const locale of ['vi', 'en'] as const) {
+      const html = render(locale)
+
+      expect(html).toContain('Gia phả dòng họ Trần')
+      expect(html).not.toContain('Gia Phả OS')
+      expect(html).not.toContain('HomieLab')
+    }
   })
 })
