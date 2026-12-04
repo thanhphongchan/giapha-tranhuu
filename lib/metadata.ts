@@ -6,8 +6,8 @@ import { APPLE_TOUCH_ICON, MANIFEST_PATH } from '@/lib/manifest'
 
 const OG_IMAGE = {
   url: '/og-image.png',
-  width: 1200,
-  height: 630,
+  width: 1348,
+  height: 784,
   alt: config.siteName
 }
 

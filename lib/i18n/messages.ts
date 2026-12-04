@@ -496,7 +496,7 @@ export const messages = {
       'Vui lòng liên hệ lại với người quản trị dòng họ để được cấp quyền sớm nhất.',
     landingBadge: 'Nền tảng gia phả hiện đại & bảo mật',
     landingDescription:
-      'Gìn giữ và lưu truyền những giá trị, cội nguồn và truyền thống tốt đẹp của dòng họ cho các thế hệ mai sau.',
+      'Gia Phả Dòng Họ Trần Hữu tại Ngọc Phú, Hoàng Vân, Bắc Ninh (trước đây là Ngọc Ninh, Hoàng Thanh, Hiệp Hòa, Bắc Giang) — nơi lưu giữ cội nguồn, các thế hệ và truyền thống dòng tộc.',
     landingCta: 'Đăng nhập để xem thông tin',
     featureMembers: 'Quản lý thành viên',
     featureMembersDescription:
@@ -1911,7 +1911,7 @@ export const messages = {
       'Please contact your family administrator to receive access as soon as possible.',
     landingBadge: 'A modern and secure family tree platform',
     landingDescription:
-      'Preserve and pass down your family values, roots, and traditions to future generations.',
+      'Tran Huu Family Genealogy in Ngoc Phu, Hoang Van, Bac Ninh (formerly Ngoc Ninh, Hoang Thanh, Hiep Hoa, Bac Giang) — preserving the family’s roots, generations, and traditions.',
     landingCta: 'Log in to view information',
     featureMembers: 'Manage members',
     featureMembersDescription:
