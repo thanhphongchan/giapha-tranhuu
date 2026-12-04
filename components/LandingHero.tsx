@@ -25,9 +25,10 @@ const staggerContainer: Variants = {
 
 interface LandingHeroProps {
   siteName: string
+  locale?: string
 }
 
-export default function LandingHero({ siteName }: LandingHeroProps) {
+export default function LandingHero({ siteName, locale = 'vi' }: LandingHeroProps) {
   const { t } = useI18n()
   const features = [
     {
@@ -85,6 +86,12 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
             <ArrowRight className='size-5 transition-transform group-hover:translate-x-1.5' />
           </span>
         </Link>
+        <a
+          href='#public-family-mindmap'
+          className='inline-flex w-full items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white/80 px-8 py-4 text-sm font-medium text-stone-700 transition hover:border-amber-400 hover:bg-white focus-visible:outline-2 focus-visible:outline-amber-600 sm:w-auto sm:px-10 sm:py-5'>
+          <Network className='size-5 text-amber-700' />
+          {locale === 'en' ? 'View family tree' : 'Xem gia phả'}
+        </a>
       </m.div>
 
       <m.div
